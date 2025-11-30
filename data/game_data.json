@@ -1,0 +1,204 @@
+{
+  "ability_scores": {
+    "STR": {
+      "name": "Strength",
+      "description": "Measures physical power and athletic ability",
+      "affects": ["Melee damage", "Carrying capacity", "Athletic skills"]
+    },
+    "DEX": {
+      "name": "Dexterity",
+      "description": "Measures agility, reflexes, and balance",
+      "affects": ["Ranged accuracy", "Armor class", "Initiative", "Stealth skills"]
+    },
+    "CON": {
+      "name": "Constitution",
+      "description": "Measures endurance, stamina, and good health",
+      "affects": ["Health points", "Resistance to damage", "Endurance"]
+    },
+    "INT": {
+      "name": "Intelligence",
+      "description": "Measures reasoning ability and memory",
+      "affects": ["Magic power (Wizard)", "Spell accuracy", "Knowledge skills"]
+    },
+    "WIS": {
+      "name": "Wisdom",
+      "description": "Measures awareness, intuition, and insight",
+      "affects": ["Magic power (Cleric/Ranger)", "Perception", "Insight skills"]
+    },
+    "CHA": {
+      "name": "Charisma",
+      "description": "Measures force of personality and leadership",
+      "affects": ["Social interactions", "Leadership", "Some magic abilities"]
+    }
+  },
+  "vital_stats": {
+    "HP": {
+      "name": "Health Points",
+      "description": "Represents how much damage a character can take before falling unconscious",
+      "base_calculation": "CON modifier + class hit die + level"
+    },
+    "MP": {
+      "name": "Mana Points",
+      "description": "Represents magical energy used to cast spells",
+      "base_calculation": "INT or WIS modifier + class level (for spellcasters)"
+    }
+  },
+  "races": [
+    {
+      "id": "human",
+      "name": "Human",
+      "description": "Versatile and ambitious, humans are the most adaptable of races",
+      "stat_bonuses": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      }
+    },
+    {
+      "id": "elf",
+      "name": "Elf",
+      "description": "Graceful and long-lived, elves have a natural affinity for magic",
+      "stat_bonuses": {
+        "DEX": 2,
+        "INT": 1
+      }
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "description": "Hardy and resilient, dwarves excel at physical endurance",
+      "stat_bonuses": {
+        "CON": 2,
+        "STR": 1
+      }
+    },
+    {
+      "id": "halfling",
+      "name": "Halfling",
+      "description": "Small but lucky, halflings are nimble and resourceful",
+      "stat_bonuses": {
+        "DEX": 2,
+        "CHA": 1
+      }
+    },
+    {
+      "id": "orc",
+      "name": "Orc",
+      "description": "Strong and fierce, orcs are natural warriors",
+      "stat_bonuses": {
+        "STR": 2,
+        "CON": 1
+      }
+    }
+  ],
+  "classes": [
+    {
+      "id": "fighter",
+      "name": "Fighter",
+      "description": "A master of martial combat, skilled with a variety of weapons and armor",
+      "primary_stats": ["STR", "CON"],
+      "hit_die": 10,
+      "base_hp_per_level": 10,
+      "base_mp_per_level": 0,
+      "is_spellcaster": false,
+      "spell_stat": null,
+      "abilities": [
+        {
+          "name": "Action Surge",
+          "description": "Take one additional action on your turn"
+        },
+        {
+          "name": "Second Wind",
+          "description": "Regain hit points as a bonus action"
+        }
+      ]
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "description": "A scholarly magic-user capable of manipulating the structures of reality",
+      "primary_stats": ["INT"],
+      "hit_die": 6,
+      "base_hp_per_level": 6,
+      "base_mp_per_level": 4,
+      "is_spellcaster": true,
+      "spell_stat": "INT",
+      "abilities": [
+        {
+          "name": "Spell Slots",
+          "description": "Can cast a number of spells per day based on level"
+        },
+        {
+          "name": "Arcane Recovery",
+          "description": "Regain some expended spell slots during a short rest"
+        }
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "description": "A scoundrel who uses stealth and trickery to overcome obstacles and enemies",
+      "primary_stats": ["DEX"],
+      "hit_die": 8,
+      "base_hp_per_level": 8,
+      "base_mp_per_level": 0,
+      "is_spellcaster": false,
+      "spell_stat": null,
+      "abilities": [
+        {
+          "name": "Sneak Attack",
+          "description": "Deal extra damage when you have advantage on an attack"
+        },
+        {
+          "name": "Cunning Action",
+          "description": "Take a bonus action to dash, disengage, or hide"
+        }
+      ]
+    },
+    {
+      "id": "cleric",
+      "name": "Cleric",
+      "description": "A priestly champion who wields divine magic in service of a higher power",
+      "primary_stats": ["WIS"],
+      "hit_die": 8,
+      "base_hp_per_level": 8,
+      "base_mp_per_level": 5,
+      "is_spellcaster": true,
+      "spell_stat": "WIS",
+      "abilities": [
+        {
+          "name": "Channel Divinity",
+          "description": "Channel divine energy to perform special abilities"
+        },
+        {
+          "name": "Turn Undead",
+          "description": "Use Channel Divinity to turn undead creatures"
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "description": "A warrior who uses martial prowess and nature magic to combat threats",
+      "primary_stats": ["DEX", "WIS"],
+      "hit_die": 10,
+      "base_hp_per_level": 10,
+      "base_mp_per_level": 3,
+      "is_spellcaster": true,
+      "spell_stat": "WIS",
+      "abilities": [
+        {
+          "name": "Favored Enemy",
+          "description": "Gain bonuses when tracking and fighting specific enemy types"
+        },
+        {
+          "name": "Natural Explorer",
+          "description": "Excel at exploring wilderness and surviving in the wild"
+        }
+      ]
+    }
+  ]
+}
